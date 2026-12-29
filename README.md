@@ -15,6 +15,8 @@ The public demos use synthetic data. The project proof files describe Ketan Upad
 
 **Real marketplace briefs** — four independent portfolio demos built from public Freelancer, Upwork, Razorpay-related and itch.io briefs, with synthetic data and no real payments: [case studies and reels](marketplace/README.md) · [live gallery](https://engineering-portfolio-proof-ketanu0690s-projects.vercel.app/marketplace/).
 
+**Split My App** — a notes-first trip expense splitter with a Goa sample, receipt OCR and a 32-second demo: [app and source](split-my-app/README.md) · [demo video](split-my-app/public/Split-My-App-Demo.mp4).
+
 ## Run the React demo
 
 With Node.js 22.12+ installed, run the following from the repository root.

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Split My App · Trip notebook</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<main>
+<header>
+ <div class="brand">Split My App</div>
+ <nav class="tabs" aria-label="Notebook views">
+  <button class="tab" id="notesTab" aria-pressed="true" aria-controls="notesView">Notes</button>
+  <button class="tab" id="splitTab" aria-pressed="false" aria-controls="splitView">Split</button>
+ </nav>
+</header>
+<section class="hero">
+ <div class="hero-content"><div class="kicker">Trip notebook</div><h1>Goa weekend</h1><p>Write down what happened. Open the split whenever you want to see the bill.</p></div>
+ <img src="./art.jpg" alt="Painted illustration of five friends on a Goa road trip" width="630" height="637">
+</section>
+<section class="page" id="notesView" aria-label="Notes">
+ <div class="panel">
+  <div class="rowbar"><label for="notes">Trip notes</label><button class="quiet" id="sample">Load example</button></div>
+  <textarea class="paper-input" id="notes" maxlength="12000" aria-describedby="hint" spellcheck="false"></textarea>
+  <div class="actions"><span id="hint" class="muted">Use one line per expense. Add “all five”, names, or “personal”.</span><button id="showSplit" class="primary">View split →</button></div>
+  <div class="capture-tools"><button id="dictate" class="quiet" type="button">Dictate a note</button><button id="receipt" class="quiet" type="button">Read a receipt</button><p id="captureStatus" class="muted" role="status"></p></div>
+ </div>
+</section>
+<section class="page" id="splitView" aria-label="Formatted split" hidden>
+ <div class="summary">
+  <section id="people" class="panel sheet"></section>
+  <section id="settlement" class="panel sheet"></section>
+ </div>
+ <section id="review" class="panel sheet attention" hidden></section>
+ <section id="groups" class="panel sheet" style="margin-top:14px"></section>
+ <section id="private" class="panel sheet"></section>
+  <section id="transfers" class="panel sheet"></section>
+ <section id="balances" class="panel sheet"></section>
+  <div class="summary-actions"><button id="copySplit" class="primary" type="button">Copy group summary</button><span id="copyStatus" role="status" class="muted"></span><textarea id="copyBackup" aria-label="Group summary to copy" rows="5" readonly hidden></textarea></div>
+</section>
+<p class="visually-hidden" id="notice" role="status"></p>
+</main>
+<dialog id="receiptDialog" aria-labelledby="receiptHeading">
+ <form id="receiptForm">
+  <div class="dialog-head"><h2 id="receiptHeading">Read a receipt</h2><button id="closeReceipt" type="button" class="quiet">Close</button></div>
+  <label for="receiptImage">Receipt photo</label>
+  <input id="receiptImage" type="file" accept="image/png,image/jpeg,image/webp" required>
+  <button id="extractReceipt" class="primary">Extract text</button>
+  <p id="receiptStatus" class="muted" role="status"></p>
+  <div id="receiptResult" hidden>
+   <label for="receiptText">Text found on the receipt</label><textarea id="receiptText" rows="5" readonly></textarea>
+   <label for="receiptDraft">Draft note</label><textarea id="receiptDraft" rows="2"></textarea>
+   <button id="insertReceipt" type="button" class="primary">Add to notebook</button>
+  </div>
+ </form>
+</dialog>
+<script src="./app.js"></script>
+</body>
+</html>
