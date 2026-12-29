@@ -250,7 +250,7 @@ function App() {
   const [view, setView] = useState('workflow');
   return <>
     <header className="site-header"><div>
-      <span className="brand">Engineering Workbench</span><span className="tag">Portfolio demo · sample data</span>
+      <span className="brand">Engineering Workbench</span><a className="tag" href="/marketplace/">Real marketplace briefs</a>
     </div></header>
     <main>
       <nav aria-label="Demo views">{views.map(({ id, label }) => <button key={id}
