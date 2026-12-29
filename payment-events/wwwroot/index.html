@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASP.NET Core Payment Events</title>
+<style>
+:root{color-scheme:dark;--navy:#15283a;--card:#1c3348;--gold:#ffe0a5;--ink:#f7ebd4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);font:16px/1.46 system-ui,sans-serif;color:var(--ink)}
+main{max-width:610px;padding:25px 19px;margin:auto}h1{font:43px Georgia,serif;margin:3px 0 10px}
+p{margin:4px 0 12px}small{font:13px ui-monospace,monospace;color:var(--gold)}
+section{border:1px solid #6a7786;border-radius:7px;padding:15px;margin:14px 0;background:var(--card)}
+h2{font:24px Georgia,serif;margin:0 0 11px}
+.row{display:flex;justify-content:space-between;gap:11px;padding:8px 0;border-bottom:1px solid #708193}
+strong{color:var(--gold);text-align:right}button{padding:10px;font:inherit;font-weight:700;border:0;border-radius:4px;background:var(--gold);color:#172d40;cursor:pointer}
+button:focus-visible{outline:3px solid white;outline-offset:3px}
+#result{color:var(--gold);margin-top:11px}ul{padding-left:18px}code{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<small>LOCAL SANDBOX / SYNTHETIC EVENTS</small>
+<h1>Payment Events</h1>
+<p>ASP.NET Core · durable file-backed sample</p>
+<section>
+ <h2>Order <code>order_demo_42</code></h2>
+ <div class="row"><span>Order status</span><strong id="state">Loading…</strong></div>
+ <div class="row"><span>Order updates</span><strong id="updates">—</strong></div>
+ <div class="row"><span>Stored events</span><strong id="events">—</strong></div>
+ <div class="row"><span>Server process</span><strong id="startup">—</strong></div>
+</section>
+<section>
+ <h2>Signed fixture</h2>
+ <p><code>payment.captured</code> · <code>evt_demo_001</code></p>
+ <button id="send">Deliver sample event</button>
+ <p id="result" role="status"></p>
+ <ul id="history"></ul>
+</section>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+function draw(data){
+ el('state').textContent=data.order.status;
+ el('updates').textContent=data.order.updates;
+ el('events').textContent=Object.keys(data.order.events).length;
+ el('startup').textContent=data.startup;
+}
+async function send(){
+ const button=el('send');
+ button.disabled=true;
+ try{
+  const response=await fetch('/api/demo/deliver',{method:'POST'});
+  if(!response.ok)throw new Error('Delivery failed');
+  const data=await response.json();
+  draw(data);
+  el('result').textContent=data.outcome;
+  const item=document.createElement('li');
+  item.textContent=data.eventId+' · '+data.outcome;
+  el('history').prepend(item);
+  button.textContent='Retry same event';
+ } catch(error){el('result').textContent=error.message;}
+ finally{button.disabled=false;}
+}
+el('send').addEventListener('click',send);
+fetch('/api/state').then(res=>{if(!res.ok)throw Error('State unavailable');return res.json();}).then(draw).catch(error=>{el('result').textContent=error.message;});
+</script>
+</body>
+</html>
