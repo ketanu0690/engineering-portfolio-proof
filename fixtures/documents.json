@@ -1,0 +1,6 @@
+[
+  {"id":"spec-2","document":"Depot Retrofit • Electrical Drawing Review","section":"2. Cable tray clearance","page":3,"text":"Maintain a minimum 150 mm clearance between the top of the cable tray and the underside of the slab. Record exceptions on drawing E-104 before approval."},
+  {"id":"spec-3","document":"Depot Retrofit • Electrical Drawing Review","section":"3. Drawing issue approval","page":4,"text":"The electrical lead must approve the IFC drawing revision before the document controller issues it to the site team."},
+  {"id":"handover-1","document":"Depot Retrofit • Field Handover","section":"1. Handover package","page":1,"text":"The handover package includes marked-up drawings, a redline register, and the signed inspection checklist. Submit it to the project engineer before final handover."},
+  {"id":"qa-4","document":"Clinic Expansion • Quality Checklist","section":"4. Unresolved comments","page":5,"text":"Assign unresolved drawing comments to the discipline lead and include the issue number and sheet reference in the review register."}
+]
