@@ -1,12 +1,24 @@
 using System.Text.Json;
 
 var builder = WebApplication.CreateBuilder(args);
+var port = Environment.GetEnvironmentVariable("PORT");
+if (!string.IsNullOrEmpty(port))
+    builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
+
 var app = builder.Build();
 
 var dataPath = Path.Combine(AppContext.BaseDirectory, "drawings.json");
 var drawings = JsonSerializer.Deserialize<Drawing[]>(
     await File.ReadAllTextAsync(dataPath), new JsonSerializerOptions(JsonSerializerDefaults.Web))
     ?? throw new InvalidOperationException("The drawings fixture is empty.");
+
+app.MapGet("/", () => Results.Ok(new
+{
+    name = "ASP.NET Core Drawing Review API",
+    data = "Synthetic drawing records",
+    health = "/health",
+    example = "/api/drawings?status=review&pageSize=2"
+}));
 
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 

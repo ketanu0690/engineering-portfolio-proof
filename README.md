@@ -70,6 +70,17 @@ flowchart LR
 - The drawing dashboard recalculates counts and the daily chart from the same filtered rows shown in the register. The API example adds server-side filtering, pagination and lookup.
 - Approval decisions in the demo come from sample role inputs. Tool activity is in-page state. The demo has no live integrations, external write credentials, persistent audit store, or upload pipeline for client documents.
 
+## Deploy on Vercel
+
+Import this repository into two Vercel projects.
+
+| Project | Root directory | Preset | Production check |
+| --- | --- | --- | --- |
+| Engineering Workbench | Repository root | Vite | `GET /api/health`, plus the workflow, citations, and drawing views |
+| Drawing Review API | `dotnet-api` | Container | `GET /health` and `GET /api/drawings?status=review&pageSize=2` |
+
+The Vite build serves the React UI and routes same-origin API requests to the Express function. The container runs the ASP.NET Core API. Both services use the same checked-in synthetic drawing fixture. Neither deployment needs provider credentials or environment configuration.
+
 ## Verify
 
 ```bash

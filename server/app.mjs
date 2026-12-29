@@ -5,7 +5,7 @@ import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { answerFromPassages } from './search.mjs';
 import { createWorkflowServer, toolNames } from './tools.mjs';
 
-const drawings = JSON.parse(readFileSync(new URL('../fixtures/drawings.json', import.meta.url), 'utf8'));
+const drawings = JSON.parse(readFileSync(new URL('../dotnet-api/drawings.json', import.meta.url), 'utf8'));
 
 async function callTool(name, args) {
   const server = createWorkflowServer();
