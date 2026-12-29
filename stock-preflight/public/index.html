@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#23394f">
+<title>Stock Preflight · Inventory CSV review</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="masthead">
+  <a class="wordmark" href="./">Stock Preflight</a>
+  <nav aria-label="Page"><a href="#review">Review</a><a href="#export">Export</a><a class="hosted" href="#demo">Demo</a></nav>
+</header>
+<main class="shell">
+  <section class="hero" aria-labelledby="title">
+    <div class="hero-copy"><h1 id="title">Check stock<br>before you import.</h1><p>Compare inventory sheets, fix conflicting rows, and export a CSV you can explain.</p>
+      <div class="actions"><label class="button primary" for="files">Import CSV files</label><input class="visually-hidden" id="files" type="file" accept=".csv,text/csv" multiple><button class="button secondary" id="sample">Load sample</button></div>
+    </div>
+    <img src="./counter.jpg" alt="An illustrated shop owner reviewing inventory at an indigo textile counter">
+  </section>
+  <p id="import-status" role="status" class="message" hidden></p>
+  <section id="review" aria-labelledby="review-title">
+    <div class="section-heading"><div><h2 id="review-title">Review queue</h2><p id="sources"></p></div><p class="count" id="open-count" role="status"></p></div>
+    <div id="issues"></div>
+  </section>
+  <section id="export" class="export" aria-labelledby="export-title">
+    <div class="section-heading"><div><h2 id="export-title">Clean inventory</h2><p id="export-status" role="status"></p></div>
+      <div class="actions"><button class="button primary" id="download">Download CSV</button><button class="button light" id="download-log">Change log</button></div>
+    </div>
+    <div id="records" class="table-scroll"></div>
+    <details id="history"><summary>Review history</summary><ol id="log"></ol></details>
+  </section>
+  <!-- hosted-demo-start -->
+  <section id="demo" class="walkthrough" aria-labelledby="demo-title">
+    <div>
+      <h2 id="demo-title">Watch the walkthrough</h2>
+      <p>See how the shop owner chooses between stock counts of 18 and 81, fixes two invalid rows, and exports the reviewed inventory.</p>
+      <p><a href="./samples/shop-count.csv" download>Shop count CSV</a> · <a href="./samples/supplier-sheet.csv" download>Supplier CSV</a></p>
+    </div>
+    <video controls playsinline preload="metadata" poster="./counter.jpg" width="720" height="1280" aria-label="Stock Preflight 30-second demo">
+      <source src="./Stock-Preflight-Working-Demo.mp4" type="video/mp4">
+      <track kind="captions" src="./captions.vtt" srclang="en" label="English">
+      <a href="./Stock-Preflight-Working-Demo.mp4">Open the demo video</a>
+    </video>
+  </section>
+  <!-- hosted-demo-end -->
+  <footer>Stock files stay in this browser. <a href="https://www.metmuseum.org/art/collection/search/452912">Textile inspiration</a></footer>
+</main>
+<script src="./inventory.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

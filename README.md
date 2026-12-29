@@ -17,6 +17,8 @@ The public demos use synthetic data. The project proof files describe Ketan Upad
 
 **Split My App** — a notes-first trip expense splitter with a Goa sample, receipt OCR and a 32-second demo: [app and source](split-my-app/README.md) · [demo video](split-my-app/public/Split-My-App-Demo.mp4).
 
+**Stock Preflight** — an inventory CSV review demo that catches duplicate SKUs, negative stock and missing prices before import, with synthetic samples and a 30-second demo: [app and source](stock-preflight/README.md) · [demo video](stock-preflight/public/Stock-Preflight-Working-Demo.mp4).
+
 ## Run the React demo
 
 With Node.js 22.12+ installed, run the following from the repository root.
