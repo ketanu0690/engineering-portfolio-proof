@@ -2,7 +2,7 @@
 
 Run a consultant workflow over MCP, trace an engineering-document answer to its source, and inspect sample drawing extraction runs.
 
-**Live demo** — MISSING. Add the verified deployment URL here after the app is deployed.
+**Live demo** — [https://engineering-portfolio-proof-ketanu0690s-projects.vercel.app](https://engineering-portfolio-proof-ketanu0690s-projects.vercel.app) · **Drawing Review API** — [https://engineering-drawing-api-ketanu0690s-projects.vercel.app](https://engineering-drawing-api-ketanu0690s-projects.vercel.app) (synthetic sample data; try `/health` and `/api/drawings?status=review&pageSize=2`).
 
 The public demos use synthetic data. The project proof files describe Ketan Upadhyay’s reported work separately from what is implemented in this repository.
 

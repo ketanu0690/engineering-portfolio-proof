@@ -17,7 +17,7 @@ The description of the older ASP.NET Core API Backend project is **MISSING**, in
 ## README structure
 
 - **Title and pitch** — ASP.NET Core Drawing Review API. Page through engineering drawing records with a predictable, review-friendly API contract.
-- **Live demo** — `[Add verified API base URL]`.
+- **Live demo** — [https://engineering-drawing-api-ketanu0690s-projects.vercel.app](https://engineering-drawing-api-ketanu0690s-projects.vercel.app).
 - **Screenshots and GIF** — `[Filtered JSON response]`, `[400 validation]`, `[404 lookup]`.
 - **Architecture diagram** — HTTP client → minimal API → validation → filtering and sorting → JSON response, backed by a synthetic fixture.
 - **Features and tech** — Health, project/status filter, pagination, lookup by ID, C#, ASP.NET Core, .NET 10.

@@ -17,7 +17,7 @@ The open demo uses synthetic Teams, Miro and Jira records through an MCP server.
 ## README structure
 
 - **Title and pitch** — MCP Workflow Builder for Technical Consultants. Follow a client call through Teams notes, Miro workshop context and Jira items from one canvas.
-- **Live demo** — `[Add verified deployment URL]`.
+- **Live demo** — [https://engineering-portfolio-proof-ketanu0690s-projects.vercel.app](https://engineering-portfolio-proof-ketanu0690s-projects.vercel.app).
 - **Screenshots and GIF** — `[Workflow canvas]`, `[Jira blocked and reviewed draft]`, `[Tool activity]`.
 - **Architecture diagram** — React Flow canvas → web API → MCP client/server → fixture-backed adapters. Show demo role and review inputs at the drafting tool.
 - **Features and tech** — Draggable React Flow nodes, tool inspector, read adapters, reviewed draft preview, in-page activity. React, React Flow, Node, MCP SDK, Zod.

@@ -17,7 +17,7 @@ The demo stack is React with a Node JSON endpoint supplying sample drawing recor
 ## README structure
 
 - **Title and pitch** — React Analytics Dashboard for Drawing Review. Filter synthetic drawing runs and see exactly which sheets still need review.
-- **Live demo** — `[Add verified deployment URL]`.
+- **Live demo** — [https://engineering-portfolio-proof-ketanu0690s-projects.vercel.app](https://engineering-portfolio-proof-ketanu0690s-projects.vercel.app).
 - **Screenshots and GIF** — `[Dashboard overview]`, `[Needs review filter]`, `[Empty state]`.
 - **Architecture diagram** — JSON fixture → Node API → React filters → one set of matched rows → counts, trend and register.
 - **Features and tech** — Project and status filters, daily counts, accessible table, empty state, React and JSON.

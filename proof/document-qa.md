@@ -17,7 +17,7 @@ The public demo uses synthetic engineering passages and a local extractive searc
 ## README structure
 
 - **Title and pitch** — Engineering Document Q&A with Citations. Ask a question and inspect the engineering passage behind the answer.
-- **Live demo** — `[Add verified deployment URL]`.
+- **Live demo** — [https://engineering-portfolio-proof-ketanu0690s-projects.vercel.app](https://engineering-portfolio-proof-ketanu0690s-projects.vercel.app).
 - **Screenshots and GIF** — `[Question and answer]`, `[Highlighted citation]`, `[No supporting passage]`.
 - **Architecture diagram** — Demo question → token matching → ranked sample passages → result and citation → React source pane. Label original OpenSearch retrieval separately.
 - **Features and tech** — Extractive answers, citation opening, abstention, React, Node and a small local passage index.
